@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroShip - Marketing website done with Astro</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            gray: '#4b5563', // text-gray-600
+                            light: '#f9fafb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-900 bg-white antialiased selection:bg-black selection:text-white">
+
+    <!-- Navigation -->
+    <header class="w-full border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="./index.html" class="text-xl font-bold tracking-tight">Astroship</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-sm font-medium text-gray-600 hover:text-black flex items-center gap-1">
+                        Features
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="./pricing.html" class="text-sm font-medium text-gray-600 hover:text-black">Pricing</a>
+                    <a href="./about.html" class="text-sm font-medium text-gray-600 hover:text-black">About</a>
+                    <a href="./blog.html" class="text-sm font-medium text-gray-600 hover:text-black">Blog</a>
+                    <a href="./contact.html" class="text-sm font-medium text-gray-600 hover:text-black">Contact</a>
+                </nav>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:text-gray-600">Log in</a>
+                    <a href="#"
+                        class="bg-black text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">Sign
+                        up</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-black focus:outline-none p-2 -mr-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Backdrop) -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 md:hidden"></div>
+
+    <!-- Mobile Menu Sidebar (Slides from right) -->
+    <div id="mobile-menu"
+        class="fixed inset-y-0 right-0 z-50 w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+        <!-- Sidebar Header with Close Button -->
+        <div class="flex items-center justify-between px-6 h-20 border-b border-gray-100">
+            <span class="text-xl font-bold tracking-tight">Astroship</span>
+            <button id="close-menu-btn" class="text-gray-500 hover:text-black focus:outline-none p-2 -mr-2">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Links -->
+        <div class="flex-1 overflow-y-auto px-4 py-6 space-y-2">
+            <a href="#"
+                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Features</a>
+            <a href="./pricing.html"
+                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Pricing</a>
+            <a href="./about.html"
+                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">About</a>
+            <a href="./blog.html"
+                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Blog</a>
+            <a href="./contact.html"
+                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Contact</a>
+        </div>
+
+        <!-- Sidebar Auth Buttons -->
+        <div class="p-6 border-t border-gray-100 space-y-4">
+            <a href="#"
+                class="block w-full text-center px-4 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors">Log
+                in</a>
+            <a href="#"
+                class="block w-full text-center bg-black text-white px-4 py-3 rounded-lg text-base font-medium hover:bg-gray-800 transition-colors">Sign
+                up</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="max-w-2xl">
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-black leading-[1.1]">
+                    Marketing website<br>done with Astro
+                </h1>
+                <p class="mt-6 text-lg sm:text-xl text-gray-600 leading-relaxed max-w-xl">
+                    Astroship is a starter template for startups, marketing websites & landing pages. Built with
+                    Astro.build and TailwindCSS. You can quickly create any website with this starter.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#"
+                        class="inline-flex items-center justify-center gap-2 bg-black text-white px-6 py-3.5 rounded-md font-semibold hover:bg-gray-800 transition-colors shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z">
+                            </path>
+                        </svg>
+                        Download for Free
+                    </a>
+                    <a href="#"
+                        class="inline-flex items-center justify-center gap-2 bg-white text-black border border-gray-300 px-6 py-3.5 rounded-md font-semibold hover:bg-gray-50 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        GitHub Repo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Illustration (Astronaut) -->
+            <div class="relative w-full h-[400px] lg:h-[500px] flex justify-center items-center">
+                <!-- Using a direct image representation of the illustration -->
+                <img src="https://preview.themewagon.com/astroship/_astro/hero.DlKDY3ml_Z23dT8W.webp"
+                    onerror="this.src='https://astroship.web3templates.com/_astro/hero.9d98f79a.svg'"
+                    alt="Astronaut Illustration" class="w-full h-full object-contain drop-shadow-sm">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-3xl mb-16">
+            <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-black mb-4">Everything you need to start a
+                website</h2>
+            <p class="text-lg text-gray-600">Astro comes batteries included. It takes the best parts of state-of-the-art
+                tools and adds its own innovations.</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+
+            <!-- Feature 1 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">Bring Your Own Framework</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Build your site using React, Svelte, Vue, Preact, web
+                    components, or just plain ol' HTML + JavaScript.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">100% Static HTML, No JS</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Astro renders your entire page to static HTML, removing
+                    all JavaScript from your final build by default.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">On-Demand Components</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Need some JS? Astro can automatically hydrate interactive
+                    components when they become visible on the page.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">Broad Integration</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Astro supports TypeScript, Scoped CSS, CSS Modules, Sass,
+                    Tailwind, Markdown, MDX, and any other npm packages.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">SEO Enabled</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Automatic sitemaps, RSS feeds, pagination and collections
+                    take the pain out of SEO and syndication. It just works!</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-4 mb-3">
+                    <div class="flex-shrink-0 w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black">Community</h3>
+                </div>
+                <p class="text-gray-500 leading-relaxed pl-14">Astro is an open source project powered by hundreds of
+                    contributors making thousands of individual contributions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <p class="text-center text-gray-500 font-medium mb-10">Works with your technologies</p>
+
+        <div class="flex flex-wrap justify-center items-center gap-12 sm:gap-20 opacity-80">
+            <!-- React -->
+            <svg class="h-10 w-10 text-black" viewBox="-11.5 -10.23174 23 20.46348" fill="none" stroke="currentColor"
+                stroke-width="1">
+                <circle cx="0" cy="0" r="2.05" fill="currentColor" stroke="none" />
+                <g stroke="currentColor" stroke-width="1" fill="none">
+                    <ellipse rx="11" ry="4.2" />
+                    <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                    <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                </g>
+            </svg>
+
+            <!-- Svelte -->
+            <svg class="h-10 w-10 text-black" viewBox="0 0 98.1 118" fill="currentColor">
+                <path
+                    d="M91.8,15.6C80.9,0.1,59.2,0,43.7,10.7L19.8,26.1C12,31.4,6.3,39.4,3.9,48.4 c-1.8,7.4-1.1,15.1,2.2,22c-3.1,4.7-5.2,10.1-5.9,15.7c-1.3,9.9,1.5,19.7,8.1,27.5c10.9,15.5,32.6,15.6,48.1,4.9 l23.9-15.4c7.8-5.3,13.5-13.3,15.9-22.3c1.8-7.4,1.1-15.1-2.2-22c3.1-4.7,5.2-10.1,5.9-15.7C102.3,32.5,99.5,22.7,91.8,15.6z M44.5,98c-8.1,2.1-17-1.7-21.1-9.1c-2.6-4.7-3.1-10.1-1.5-15.2c0.4-1.2,1-2.4,1.6-3.5l0.6-1l1.1,0.8 c4.8,3.4,10.2,5.9,15.8,7.4c1.6,0.4,3.3,0.7,4.9,0.8l1.4,0.1l0.1,1.4c0.1,1.6-0.1,3.2-0.4,4.8c-1.1,5.6,1.9,11.3,7.2,13.6 c2.4,1,5,1.2,7.6,0.5l0.8-0.2L63,99.7c-2.4,1.4-5,2.4-7.8,3c-3.5,0.7-7.1,0.7-10.7-0.7c-0.6-0.2-1.2-0.5-1.8-0.8L44.5,98z M84.3,43.6c-0.4,1.2-1,2.4-1.6,3.5l-0.6,1l-1.1-0.8c-4.8-3.4-10.2-5.9-15.8-7.4c-1.6-0.4-3.3-0.7-4.9-0.8 l-1.4-0.1l-0.1-1.4c-0.1-1.6,0.1-3.2,0.4-4.8c1.1-5.6-1.9-11.3-7.2-13.6c-2.4-1-5-1.2-7.6-0.5l-0.8,0.2L35.1,18.3 c2.4-1.4,5-2.4,7.8-3c3.5-0.7,7.1-0.7,10.7,0.7c0.6,0.2,1.2,0.5,1.8,0.8l0.8,0.4C64.3,19.3,73.2,23.1,77.3,30.5 c2.6,4.7,3.1,10.1,1.5,15.2c-0.4,1.2-1,2.4-1.6,3.5l-0.6,1l-1.1-0.8c-4.8-3.4-10.2-5.9-15.8-7.4c-1.6-0.4-3.3-0.7-4.9-0.8 l-1.4-0.1l-0.1-1.4c-0.1-1.6,0.1-3.2,0.4-4.8c1.1-5.6-1.9-11.3-7.2-13.6c-2.4-1-5-1.2-7.6-0.5l-0.8,0.2l-1.1,0.8 c-3.1,2.1-5.6,5.1-7,8.6c-2.1,5-1.7,10.8,1.1,15.4l0.3,0.6l0.6,0.1c4.6,0.6,9.2,2.1,13.3,4.4l1.1,0.6l0.8-1 c2.6-3.3,5.9-6,9.7-7.9l0.6-0.3l-0.3-0.6c-1.5-3.4-3.8-6.4-6.7-8.7l-0.8-0.6l0.8-0.6c3.9-3.1,8.6-4.9,13.5-5.3l0.8-0.1 l0.1,0.8c0.3,5-0.8,10-3.2,14.5l-0.4,0.8l0.8,0.4c4.6,2,8.7,5,12,8.8l0.6,0.7l-0.7,0.6c-3.1,2.7-6.7,4.8-10.6,6.1l-0.7,0.2 l0.2,0.7c1.7,5.2,4.8,9.9,8.9,13.5l0.6,0.5l0.5-0.6c3.2-3.9,5.5-8.5,6.7-13.4c0.8-3.3,0.9-6.8,0.2-10.2l-0.2-0.8l0.8-0.2 c5.2-1.1,10.6-1,15.8,0.4l0.8,0.2l0.1-0.8c0.7-6-0.9-12.1-4.4-17.1l-0.5-0.7l-0.7,0.4C84,37.9,83.1,40.6,84.3,43.6z" />
+            </svg>
+
+            <!-- Vercel / Next.js (Triangle) -->
+            <svg class="h-10 w-10 text-black" viewBox="0 0 1155 1000" fill="currentColor">
+                <path d="M577.344 0L1154.69 1000H0L577.344 0Z" />
+            </svg>
+
+            <!-- Tailwind -->
+            <svg class="h-10 w-10 text-black" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" />
+            </svg>
+
+            <!-- Preact / generic logo -->
+            <svg class="h-10 w-10 text-black" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 22h20L12 2zm0 3.8l7.5 15H4.5L12 5.8z" />
+            </svg>
+
+            <!-- Another framework generic logo -->
+            <svg class="h-10 w-10 text-black" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 mb-16">
+        <div class="bg-black rounded-2xl py-20 px-6 sm:px-16 text-center">
+            <h2 class="text-4xl sm:text-5xl font-bold text-white mb-6">Build faster websites.</h2>
+            <p class="text-lg text-gray-400 mb-10 max-w-2xl mx-auto">Pull content from anywhere and serve it fast with
+                Astro's next-gen island architecture.</p>
+            <a href="#"
+                class="inline-block bg-white text-black px-8 py-3.5 rounded-md font-bold hover:bg-gray-100 transition-colors shadow-sm">
+                Get Started
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            <p class="text-sm text-gray-500 mb-2">Copyright &copy; 2026 Astroship. All rights reserved.</p>
+            <p class="text-xs text-gray-400">
+                Made by <a href="#" class="underline hover:text-gray-600">Web3Templates</a> - Distributed by <a href="#"
+                    class="underline hover:text-gray-600">ThemeWagon</a>
+            </p>
+        </div>
+    </footer>
+    
+    <script src="./script.js"></script>
+</body>
+
+</html>

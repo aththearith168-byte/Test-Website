@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astroship - Contact</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            gray: '#4b5563',
+                            light: '#f9fafb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="font-sans text-gray-900 bg-white antialiased min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+    <!-- Navigation -->
+    <header class="w-full border-b border-gray-100 bg-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="./index.html" class="text-xl font-bold tracking-tight">Astroship</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-sm font-medium text-gray-600 hover:text-black flex items-center gap-1">
+                        Features
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="./pricing.html" class="text-sm font-medium text-gray-600 hover:text-black">Pricing</a>
+                    <a href="./about.html" class="text-sm font-medium text-gray-600 hover:text-black">About</a>
+                    <a href="./blog.html" class="text-sm font-medium text-gray-600 hover:text-black">Blog</a>
+                    <a href="./contact.html" class="text-sm font-medium text-black">Contact</a>
+                </nav>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:text-gray-600">Log in</a>
+                    <a href="#"
+                        class="bg-black text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">Sign
+                        up</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-black focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay (Backdrop) -->
+        <div id="mobile-menu-overlay"
+            class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 md:hidden"></div>
+        
+        <!-- Mobile Menu Sidebar (Slides from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-y-0 right-0 z-50 w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+            <!-- Sidebar Header with Close Button -->
+            <div class="flex items-center justify-between px-6 h-20 border-b border-gray-100">
+                <span class="text-xl font-bold tracking-tight">Astroship</span>
+                <button id="close-menu-btn" class="text-gray-500 hover:text-black focus:outline-none p-2 -mr-2">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        
+            <!-- Sidebar Links -->
+            <div class="flex-1 overflow-y-auto px-4 py-6 space-y-2">
+                <a href="#"
+                    class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Features</a>
+                <a href="./pricing.html"
+                    class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Pricing</a>
+                <a href="./about.html"
+                    class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">About</a>
+                <a href="./blog.html"
+                    class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Blog</a>
+                <a href="./contact.html"
+                    class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors">Contact</a>
+            </div>
+        
+            <!-- Sidebar Auth Buttons -->
+            <div class="p-6 border-t border-gray-100 space-y-4">
+                <a href="#"
+                    class="block w-full text-center px-4 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors">Log
+                    in</a>
+                <a href="#"
+                    class="block w-full text-center bg-black text-white px-4 py-3 rounded-lg text-base font-medium hover:bg-gray-800 transition-colors">Sign
+                    up</a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#"
+                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-md">Features</a>
+                <a href="#"
+                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-md">Pricing</a>
+                <a href="#"
+                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-md">About</a>
+                <a href="#"
+                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50 rounded-md">Blog</a>
+                <a href="#" class="block px-3 py-2 text-base font-medium text-black bg-gray-50 rounded-md">Contact</a>
+                <div class="pt-4 pb-2 border-t border-gray-100 mt-2">
+                    <a href="#"
+                        class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-black rounded-md">Log
+                        in</a>
+                    <a href="#"
+                        class="block mt-2 text-center bg-black text-white px-3 py-2.5 rounded-md text-base font-medium hover:bg-gray-800">Sign
+                        up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Contact Header -->
+        <section class="text-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-black mb-6">Contact</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">We are here to help.</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+            <div class="grid md:grid-cols-2 gap-16 lg:gap-24">
+
+                <!-- Left: Contact Info -->
+                <div class="flex flex-col pt-4">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Contact Astroship</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                        Have something to say? We are here to help. Fill up the form or send email or call phone.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-600">1734 Sanfrancisco, CA 93063</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <a href="mailto:hello@astroshipstarter.com"
+                                class="text-gray-600 hover:text-black transition-colors">hello@astroshipstarter.com</a>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <a href="tel:+19874587899" class="text-gray-600 hover:text-black transition-colors">+1 (987)
+                                4587 899</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="w-full">
+                    <form action="#" method="POST" class="space-y-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="sr-only">Full Name</label>
+                            <input type="text" name="fullName" id="fullName" placeholder="Full Name"
+                                class="w-full px-4 py-3.5 border border-gray-300 rounded-md focus:ring-black focus:border-black outline-none transition-colors text-gray-900 placeholder-gray-500 bg-white">
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="sr-only">Email Address</label>
+                            <input type="email" name="email" id="email" placeholder="Email Address"
+                                class="w-full px-4 py-3.5 border border-gray-300 rounded-md focus:ring-black focus:border-black outline-none transition-colors text-gray-900 placeholder-gray-500 bg-white">
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="sr-only">Your Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Your Message"
+                                class="w-full px-4 py-3.5 border border-gray-300 rounded-md focus:ring-black focus:border-black outline-none transition-colors text-gray-900 placeholder-gray-500 bg-white resize-y min-h-[150px]"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div>
+                            <button type="submit"
+                                class="w-full bg-black text-white px-6 py-4 rounded-md font-semibold text-lg hover:bg-gray-800 transition-colors shadow-sm">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-100 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            <p class="text-sm text-gray-500 mb-2">Copyright &copy; 2026 Astroship. All rights reserved.</p>
+            <p class="text-xs text-gray-400">
+                Made by <a href="#" class="underline hover:text-gray-600">Web3Templates</a> - Distributed by <a href="#"
+                    class="underline hover:text-gray-600">ThemeWagon</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
